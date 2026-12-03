@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh">
+<!-- 主页由Deepseek V4.1生成，参考https://dstty.github.io/index.html -->
 
 <head>
   <meta charset="utf-8">
@@ -12,65 +13,379 @@
   <meta property="og:description" content="VeryrrDefine's Homepage." />
   <link rel="canonical" href="/" />
   <link rel="icon" href="/favicon.png" />
+  <link rel="stylesheet" href="/assets/theme.css">
   <link rel="stylesheet" href="/assets/main.css">
   <meta property="og:url" content="/" />
   <meta property="og:site_name" content="VeryrrDefine's Homepage" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
   <meta property="twitter:title" content="VeryrrDefine's Homepage" />
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('site-theme'); } catch (e) { }
+      document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+    })();
+  </script>
 </head>
 
 <body>
-  <div class="container">
-    <header>
-      <h1>VeryrrDefine's Homepage</h1>
-      <p class="tagline">欢迎来到VeryrrDefine的主页。</p>
+  <a class="skip" href="#main">跳到作品内容</a>
+
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="VeryrrDefine 主页">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        VeryrrDefine
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="#works">集合</a>
+        <a href="#links">友情链接</a>
+        <a href="#timeline">时间线</a>
+      </nav>
     </header>
-    <main>
 
+    <main id="main">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Googology · Programming · Infinity</p>
+          <h1>VeryrrDefine，<br><span>大数数学与程序。</span></h1>
+          <p class="lead">
+            大数数学爱好者，也写程序。接触过 JavaScript（及其变体 TypeScript）、Python、Java；
+            在网络上主要关注 Googology，有时也研究程序实现。
+          </p>
+        </div>
+        <div class="intro-note" aria-hidden="true">
+          Googology<br>JS · TS · Java<br>ω
+        </div>
+      </div>
 
-      <section class="intro">
-        <p>
-          这里是VeryrrDefine。我是一名大数数学爱好者，也擅长编程（2020年5月开始接触图形化编程）。我已经接触到了多个程序语言，包括但不限于Javascript(及其变体Typescript)、Python、Java。
-        </p>
-        <p>在网络上我主要接触有关Googology的东西，有时也会研究程序。</p>
-        <p>在JS(TS)程序方面，我有PowiainaNum.js（数学成分偏多），physical-simulator（物理模拟器），</p>
-        <p>在Java程序方面，我设计了一个叫AutoUpdater1186的程序，以及用AI完成的break_eternity.js移植。我也尝试反编译，借助AI反混淆了某人的Minecraft mod。</p>
+      <nav class="jumpnav" aria-label="页面分类">
+        <a href="#works">01 集合</a>
+        <a href="#links">02 友情链接</a>
+        <a href="#timeline">03 时间线</a>
+      </nav>
 
-
-      </section>
-
-      <section class="content">
-        <h2>资料集合</h2>
-        <div class="set-card">
-          <div class="set-card-column">
-            <h3>Googology</h3>
-            <p>自己分析的一些Googology序数记号。</p>
-            <button onclick="location.href='/googology-stuffs'" class="jump-button">跳转</button>
+      <a class="frame feature" href="https://github.com/VeryrrDefine/PowiainaNum.js" target="_blank" rel="noopener">
+        <div class="feature-visual num-art" aria-hidden="true">
+          <div class="big-num">H<sub>ω<sup>ω<sup>3</sup></sup>·2<sup>53</sup></sub>(10)</div>
+          <span class="num-caption">HH UPPER BOUND · POWIAINANUM.JS</span>
+        </div>
+        <div>
+          <div class="meta-row">
+            <p class="eyebrow">Featured · 大数库</p>
+            <time class="date" datetime="2024-10-05">Since 2024/10/5</time>
           </div>
-          <div class="set-card-column">
-            <h3>Endless Stairwell NG</h3>
-            <p>已被废弃的项目。</p>
-            <button onclick="location.href='/endless-stairwell-ngplus-legacy'" class="jump-button">跳转</button>
+          <h2>PowiainaNum.js</h2>
+          <p>一个数字上限达到 H<sub>ω<sup>ω<sup>3</sup></sup>·2<sup>53</sup></sub>(10) 的大数库，数学成分偏多。</p>
+          <span class="enter">在 GitHub 上查看 ↗</span>
+        </div>
+      </a>
 
+      <section class="section" id="works" aria-labelledby="works-title">
+        <div class="section-head">
+          <div class="section-title"><span>01 /</span>
+            <h2 id="works-title">集合</h2>
           </div>
-          <div class="set-card-column">
-            <h3>PowiainaNum.js</h3>
-            <p>一个数字上限达到{10,9e15,1,1,1,2}的大数库</p>
-            <button onclick="location.href='https:\/\/github.com\/VeryrrDefine\/PowiainaNum.js'"
-              class="jump-button">跳转</button>
-          </div>
+          <p>从大数数学到增量游戏，一些可以进去看看的东西。</p>
+        </div>
+        <div class="grid">
+
+          <a class="frame card" href="/googology-stuffs">
+            <div class="visual math math-small" aria-hidden="true">
+              <div>(0)(1<sup>(2,1)</sup>)(2<sup>(3,1)</sup>,2<sup>(3,1)</sup>)</div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <p class="tag">大数数学 / 序数记号</p>
+                <time class="date" datetime="2026-04-25">Since 2026/4/25</time>
+              </div>
+              <h3>Googology</h3>
+              <p class="desc">自己分析的一些 Googology 序数记号。</p>
+              <span class="enter">进入 ↗</span>
+            </div>
+          </a>
+
+          <a class="frame card" href="/endless-stairwell-ngplus-legacy">
+            <div class="visual math" aria-hidden="true">↑↑</div>
+            <div class="card-body">
+              <div class="card-meta">
+                <p class="tag">游戏 mod / 早期作品</p>
+                <time class="date" datetime="2025-01-17"><span class="dot" title="On hiatus"></span>Since
+                  2025/1/17</time>
+              </div>
+              <h3>Endless Stairwell NG+</h3>
+              <p class="desc">我制作的早期游戏之一（mod）。</p>
+              <span class="enter">进入 ↗</span>
+            </div>
+          </a>
+
+          <a class="frame card" href="/MdVI-rewritten/">
+            <div class="visual math" aria-hidden="true">
+              <div>mm<sup>4+2i</sup></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <p class="tag">增量游戏 / 重制</p>
+                <time class="date" datetime="2024-09-08"><span class="dot" title="On hiatus"></span>Since
+                  2024/9/8</time>
+              </div>
+              <h3>多维体积增量重制版 v2</h3>
+              <p class="desc">我制作的早期游戏之一。</p>
+              <span class="enter">进入 ↗</span>
+            </div>
+          </a>
+
+          <a class="frame card" href="/mdvi4/">
+            <div class="visual math" aria-hidden="true">
+              <div>mm<sup>4+4i</sup></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <p class="tag">增量游戏 / 重制</p>
+                <time class="date" datetime="2025-05-30"><span class="dot" title="On hiatus"></span>Since
+                  2025/5/30</time>
+              </div>
+              <h3>多维体积增量重制版 v4(2)</h3>
+              <p class="desc">我制作的早期游戏之一。</p>
+              <span class="enter">进入 ↗</span>
+            </div>
+          </a>
+
+          <a class="frame card" href="/mdvifourzerozero/">
+            <div class="visual math" aria-hidden="true">
+              <div>mm<sup>4+3.9i</sup></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <p class="tag">增量游戏 / 重制</p>
+                <time class="date" datetime="2025-04-13"><span class="dot" title="On hiatus"></span>Since
+                  2025/4/13</time>
+              </div>
+              <h3>多维体积增量重制版 v4.0.0(1)</h3>
+              <p class="desc">我制作的早期游戏之一。</p>
+              <span class="enter">进入 ↗</span>
+            </div>
+          </a>
+
+          <a class="frame card" href="/incremental-force/">
+            <div class="visual math" aria-hidden="true">ϟ</div>
+            <div class="card-body">
+              <div class="card-meta">
+                <p class="tag">增量游戏 / 早期作品</p>
+                <time class="date" datetime="2024-12-14"><span class="dot" title="On hiatus"></span>Since
+                  2024/12/14</time>
+              </div>
+              <h3>Incremental Force</h3>
+              <p class="desc">我制作的早期游戏之一。</p>
+              <span class="enter">进入 ↗</span>
+            </div>
+          </a>
+
+          <a class="frame card" href="https://github.com/VeryrrDefine/physical-simulator">
+            <div class="visual solar" aria-hidden="true">
+              <svg class="solar-system" viewBox="0 0 240 130" preserveAspectRatio="xMidYMid meet">
+                <g class="orbits">
+                  <ellipse class="orbit" cx="120" cy="65" rx="22" ry="9" />
+                  <ellipse class="orbit" cx="120" cy="65" rx="44" ry="17" />
+                  <ellipse class="orbit" cx="120" cy="65" rx="68" ry="26" />
+                  <ellipse class="orbit" cx="120" cy="65" rx="96" ry="36" />
+                </g>
+                <circle class="sun-glow" cx="120" cy="65" r="8" />
+                <circle class="sun" cx="120" cy="65" r="3.2" />
+                <circle class="planet" cx="142" cy="65" r="1.6" />
+                <circle class="planet" cx="86" cy="76" r="2" />
+                <circle class="planet" cx="143" cy="41" r="2.3" />
+                <circle class="planet" cx="175" cy="94" r="2.6" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <p class="tag">物理模拟器 / 程序</p>
+                <time class="date" datetime="2026-10-04"><span class="dot" title="On hiatus"></span>Since
+                  2026/10/4</time>
+              </div>
+              <h3>Physical Simulator</h3>
+              <p class="desc">专注于模拟大天体运动的物理模拟器，但是并不完善。</p>
+              <span class="enter">进入 ↗</span>
+            </div>
+          </a>
+
+          <a class="frame card" href="/musicedit/">
+            <div class="visual math" aria-hidden="true">
+              <div>2<sup>1/19</sup></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <p class="tag">微分音编辑器 / 程序</p>
+                <time class="date" datetime="2025-01-10"><span class="dot" title="On hiatus"></span>Since
+                  2025/1/10</time>
+              </div>
+              <h3>musicedit</h3>
+              <p class="desc">微分音编辑器，基于Oscillator播放正弦波和方波。</p>
+              <span class="enter">进入 ↗</span>
+            </div>
+          </a>
+
+          <a class="frame card" href="https://github.com/VeryrrDefine/break_eternity.java">
+            <div class="visual math" aria-hidden="true">
+              <div>Java Port</div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <p class="tag">break_eternity.java / 程序</p>
+                <time class="date" datetime="2026-10-16">Since 2026/10/16</time>
+              </div>
+              <h3>break_eternity.java</h3>
+              <p class="desc">用Claude Code(Deepseek V4.1)制作的break_eternity.js的Java Port。</p>
+              <span class="enter">进入 ↗</span>
+            </div>
+          </a>
+          <a class="frame card" href="https://github.com/VeryrrDefine/oldwebsite">
+            <div class="visual math" aria-hidden="true">
+              <div>Old Website</div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <p class="tag">早期主页 / 网页</p>
+                <time class="date" datetime="2024-09-07"><span class="dot" title="On hiatus"></span>Since
+                  2024/9/7</time>
+              </div>
+              <h3>早期主页</h3>
+              <p class="desc">早期的blog，许多美好的回忆</p>
+              <span class="enter">进入 ↗</span>
+            </div>
+          </a>
+
         </div>
       </section>
 
+      <section class="section" id="links" aria-labelledby="links-title">
+        <div class="section-head">
+          <div class="section-title"><span>02 /</span>
+            <h2 id="links-title">友情链接</h2>
+          </div>
+          <p>常去的地方。</p>
+        </div>
+        <div class="linklist">
 
+          <a class="frame play" href="https://wiki.googology.top" target="_blank" rel="noopener">
+            <span class="play-icon" aria-hidden="true">01</span>
+            <div>
+              <h3>Googology Wiki (Phyrion's)</h3>
+              <p class="desc">大数数学的中文 wiki。</p>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="frame play" href="https://qm.qq.com/q/QcvluNkoKc" target="_blank" rel="noopener">
+            <span class="play-icon" aria-hidden="true">02</span>
+            <div>
+              <h3>Phyrion's Minecraft [Guogaology Mod] Server</h3>
+              <p class="desc">服务器QQ群号 1126420779 · 仅限中文。</p>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="frame play" href="https://qm.qq.com/q/FYQkjXD2AC" target="_blank" rel="noopener">
+            <span class="play-icon" aria-hidden="true">03</span>
+            <div>
+              <h3>weimouren_ac &amp; dygm's Minecraft [Dreamcore] Server</h3>
+              <p class="desc">服务器QQ群号 1080860065 · 仅限中文。</p>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+
+        </div>
+      </section>
+      <section class="section" id="timeline" aria-labelledby="timeline-title">
+        <div class="section-head">
+          <div class="section-title"><span>03 /</span>
+            <h2 id="timeline-title">时间线</h2>
+          </div>
+          <p>从第一行代码到现在的几个节点。</p>
+        </div>
+        <ol class="timeline">
+
+          <li class="timeline-item">
+            <time class="timeline-date" datetime="2023-01-26">2023 / 01 / 26</time>
+            <div class="timeline-body">
+              <h3>创建 GitHub 账号</h3>
+              <p>注册了账号，开始把东西放到网上。（事实上我还有个QQ小号，2023/7被冻结了，此后再也没苏醒过: <a
+                  href="https://github.com/fakenishuier">fakenishuier</a>,
+                2021/8/4）</p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <time class="timeline-date" datetime="2024-03-27">2024 / 03 / 27</time>
+            <div class="timeline-body">
+              <h3>电脑差点被病毒毁灭</h3>
+              <p>九死一生。</p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <time class="timeline-date" datetime="2024-06-08">2024 / 06 / 08</time>
+            <div class="timeline-body">
+              <h3>开始制作增量游戏</h3>
+              <p>从这之后有了多维体积系列和 Incremental Force。</p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <time class="timeline-date" datetime="2025-08-16">2025 / 08 / 16</time>
+            <div class="timeline-body">
+              <h3>加入大数数学爱好者聚集地 QQ 群</h3>
+              <p>开始更系统地接触 Googology 社群。</p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <time class="timeline-date" datetime="2026-12-03">2026 / 12 / 03</time>
+            <div class="timeline-body">
+              <h3>持续更新中……</h3>
+              <p>当前计划:
+              <ol>
+                <li>复活2023年7月被冻结的QQ小号（未被删除），预计2027年7月开始。</li>
+                <li>复活2026年10月被shadownban的QQ小号（未被删除），预计2027年7月开始。</li>
+              </ol>
+              </p>
+            </div>
+          </li>
+
+        </ol>
+      </section>
     </main>
 
     <footer>
-      <p>&copy; 2026 VeryrrDefine. All rights reserved.</p>
+      <p>VeryrrDefine's Homepage<br>大数数学、Googology 与一些程序。</p>
+      <p>© 2026 VeryrrDefine. All rights reserved.</p>
     </footer>
-
   </div>
+
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="切换到亮色主题" aria-pressed="true">☀</button>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeBtn');
+
+      function paint(t) {
+        root.dataset.theme = t;
+        btn.textContent = t === 'dark' ? '☀' : '☾';
+        btn.setAttribute('aria-label', t === 'dark' ? '切换到亮色主题' : '切换到暗色主题');
+        btn.setAttribute('aria-pressed', String(t === 'dark'));
+      }
+
+      paint(root.dataset.theme);
+      btn.addEventListener('click', function () {
+        var t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        paint(t);
+        try { localStorage.setItem('site-theme', t); } catch (e) { }
+      });
+    })();
+  </script>
 </body>
 
 </html>
