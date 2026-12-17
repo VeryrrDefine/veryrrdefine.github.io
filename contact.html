@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · VeryrrDefine's Homepage</title>
+  <meta property="og:title" content="Contact · VeryrrDefine's Homepage" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="description" content="Lorem ipsum dolor sit amet." />
+  <meta property="og:description" content="Lorem ipsum dolor sit amet." />
+  <link rel="canonical" href="/contact.html" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <meta property="og:url" content="/contact.html" />
+  <meta property="og:site_name" content="VeryrrDefine's Homepage" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta property="twitter:title" content="Contact · VeryrrDefine's Homepage" />
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('site-theme'); } catch (e) { }
+      document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#main">跳到正文内容</a>
+
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="VeryrrDefine 主页">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        VeryrrDefine
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="/">主页</a>
+        <a href="/about.html">关于</a>
+        <a href="/contact.html" aria-current="page">Find Me</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="article">
+        <header class="article-head">
+          <p class="eyebrow">Contact</p>
+          <h1>Find Me</span></h1>
+          <p class="article-meta">
+            <time datetime="2026-12-17">2026 / 12 / 17</time>
+          </p>
+        </header>
+
+        <div class="article-body">
+          <p>
+            以下是我的一些网络联系方式，其中QQ只有中国能用，Email建议国外用Outlook，实在不行再用那个QQ邮箱。
+          </p>
+
+          <h2>QQ</h2>
+          <p>
+            QQ号: <strong>1829752018</strong> — 一般常用。
+          </p>
+          <h2>Discord</h2>
+          <p>
+            这里我没有直接写，我有时候会开Cloudflare WARP进去看一眼。我创建了一个大数之路重制版的server，在这里：<a
+              href="https://discord.gg/YJb7SkVKG">https://discord.gg/YJb7SkVKG</a>
+          </p>
+          <p>需要注意由于我在中国的缘故，这个discord账号可能会随时注销。</p>
+
+          <h2>Email</h2>
+          <p>
+            QQ邮箱: <a href="mailto:1829752018@qq.com">1829752018@qq.com</a>，但不是很常用。
+          </p>
+          <p>
+            Outlook: <a href="mailto:hrp1167@outlook.com">hrp1167@outlook.com</a>，有时候会起来看一眼。
+          </p>
+
+          <p>
+            有时候我看到一些suspicious的邮箱，所以请不要往我的邮箱里发一些病毒、特洛伊安之类的，谢谢。
+          </p>
+          <p>另外我没有Gmail邮箱，因为我根本不知道怎么注册。</p>
+          <h2>GitHub</h2>
+          <p>
+            <a href="https://github.com/VeryrrDefine" target="_blank" rel="noopener">https://github.com/VeryrrDefine
+              ↗</a>
+          </p>
+        </div>
+
+        <footer class="article-foot">
+          <a href="/">← 返回主页</a>
+        </footer>
+      </article>
+    </main>
+
+    <footer>
+      <p>VeryrrDefine's Homepage<br>Lorem ipsum dolor sit amet.</p>
+      <p>© 2026 VeryrrDefine. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="切换到亮色主题" aria-pressed="true">☀</button>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeBtn');
+
+      function paint(t) {
+        root.dataset.theme = t;
+        btn.textContent = t === 'dark' ? '☀' : '☾';
+        btn.setAttribute('aria-label', t === 'dark' ? '切换到亮色主题' : '切换到暗色主题');
+        btn.setAttribute('aria-pressed', String(t === 'dark'));
+      }
+
+      paint(root.dataset.theme);
+      btn.addEventListener('click', function () {
+        var t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        paint(t);
+        try { localStorage.setItem('site-theme', t); } catch (e) { }
+      });
+    })();
+  </script>
+</body>
+
+</html>
