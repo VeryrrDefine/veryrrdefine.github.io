@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PE Lesson · Blog · VeryrrDefine's Homepage</title>
+  <meta property="og:title" content="PE Lesson · Blog · VeryrrDefine's Homepage" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="description" content="2026/10/15 — Today's PE lesson." />
+  <meta property="og:description" content="2026/10/15 — Today's PE lesson." />
+  <link rel="canonical" href="/blog/2026-10-15-pe-lesson.html" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <meta property="og:url" content="/blog/2026-10-15-pe-lesson.html" />
+  <meta property="og:site_name" content="VeryrrDefine's Homepage" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary" />
+  <meta property="twitter:title" content="PE Lesson · Blog · VeryrrDefine's Homepage" />
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('site-theme'); } catch (e) { }
+      document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="VeryrrDefine 主页">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        VeryrrDefine
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="/">主页</a>
+        <a href="/blog/">博客</a>
+        <a href="/about.html">关于</a>
+        <a href="/contact.html">Find Me</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="article">
+        <header class="article-head">
+          <p class="eyebrow">Blog · 2026/12/17</p>
+          <h1>Terrible and Happy</h1>
+          <p class="article-meta">
+            <time datetime="2026-10-15">2026 / 12 / 17</time>
+            <span>·</span>
+            <span>Diary</span>
+          </p>
+        </header>
+
+        <div class="article-body">
+          <p>
+            Something terrible and happy happened. I got 89(89%) on my Math score, but I got 104(86.67%) on my Chinese
+            score.<br />
+            2 exams before this my Math score is always greater than my Chinese score, but now it reverses.<br />
+            Hope nobody sees that.<br />
+            Last sentence: study hard.<br />
+          </p>
+          <p>
+            10:13 p.m.<br>
+            Me in front of my computer
+          </p>
+        </div>
+
+        <footer class="article-foot">
+          <a href="/blog/">← All posts</a>
+        </footer>
+      </article>
+    </main>
+
+    <footer>
+      <p>VeryrrDefine's Homepage<br>大数数学、Googology 与一些程序。</p>
+      <p>© 2026 VeryrrDefine. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="切换到亮色主题" aria-pressed="true">☀</button>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeBtn');
+
+      function paint(t) {
+        root.dataset.theme = t;
+        btn.textContent = t === 'dark' ? '☀' : '☾';
+        btn.setAttribute('aria-label', t === 'dark' ? '切换到亮色主题' : '切换到暗色主题');
+        btn.setAttribute('aria-pressed', String(t === 'dark'));
+      }
+
+      paint(root.dataset.theme);
+      btn.addEventListener('click', function () {
+        var t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        paint(t);
+        try { localStorage.setItem('site-theme', t); } catch (e) { }
+      });
+    })();
+  </script>
+</body>
+
+</html>

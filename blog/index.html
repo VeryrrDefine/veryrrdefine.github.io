@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog · VeryrrDefine's Homepage</title>
+  <meta property="og:title" content="Blog · VeryrrDefine's Homepage" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="description" content="Notes and diary entries." />
+  <meta property="og:description" content="Notes and diary entries." />
+  <link rel="canonical" href="/blog/" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <meta property="og:url" content="/blog/" />
+  <meta property="og:site_name" content="VeryrrDefine's Homepage" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta property="twitter:title" content="Blog · VeryrrDefine's Homepage" />
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('site-theme'); } catch (e) { }
+      document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="VeryrrDefine 主页">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        VeryrrDefine
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="/">主页</a>
+        <a href="/blog/" aria-current="page">博客</a>
+        <a href="/about.html">关于</a>
+        <a href="/contact.html">Find Me</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="section" aria-labelledby="blog-title">
+        <div class="section-head">
+          <div class="section-title"><span>01 /</span>
+            <h2 id="blog-title">Blog</h2>
+          </div>
+          <p>就只是些随手笔记。</p>
+        </div>
+        <div class="linklist">
+
+          <a class="frame play" href="/blog/2026-12-17-terrible-and-happy.html">
+            <span class="play-icon" aria-hidden="true">02</span>
+            <div>
+              <h3>Terrible and happy</h3>
+              <p class="desc">2026/12/17 — Something terrible and happy happened. I got …</p>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="frame play" href="/blog/2026-10-15-pe-lesson.html">
+            <span class="play-icon" aria-hidden="true">01</span>
+            <div>
+              <h3>PE Lesson</h3>
+              <p class="desc">2026/10/15 — Today's PE lesson, because some students late for lesson…</p>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>VeryrrDefine's Homepage<br>大数数学、Googology 与一些程序。</p>
+      <p>© 2026 VeryrrDefine. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="切换到亮色主题" aria-pressed="true">☀</button>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeBtn');
+
+      function paint(t) {
+        root.dataset.theme = t;
+        btn.textContent = t === 'dark' ? '☀' : '☾';
+        btn.setAttribute('aria-label', t === 'dark' ? '切换到亮色主题' : '切换到暗色主题');
+        btn.setAttribute('aria-pressed', String(t === 'dark'));
+      }
+
+      paint(root.dataset.theme);
+      btn.addEventListener('click', function () {
+        var t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        paint(t);
+        try { localStorage.setItem('site-theme', t); } catch (e) { }
+      });
+    })();
+  </script>
+</body>
+
+</html>
