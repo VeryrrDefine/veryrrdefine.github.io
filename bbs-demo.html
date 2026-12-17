@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BBS Demo · VeryrrDefine's Homepage</title>
+  <meta name="description" content="一个用于演示的虚构 BBS 页面，所有帖子与用户均为虚构。" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('site-theme'); } catch (e) { }
+      document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+  <style>
+    /* BBS Demo 局部样式 */
+    .bbs-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 52px 0 26px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bbs-head h1 {
+      margin: 0;
+      font: 500 clamp(30px, 4.6vw, 44px)/1.2 var(--serif);
+      letter-spacing: -.02em;
+    }
+
+    .bbs-head h1 span {
+      color: var(--ink-3);
+    }
+
+    .bbs-note {
+      margin: 14px 0 0;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .demo-badge {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 4px 10px;
+      border: 1px solid var(--accent-mid);
+      border-radius: 2px;
+      background: var(--accent-soft);
+      font: 10px var(--mono);
+      letter-spacing: .1em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .bbs-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bbs-stats li {
+      font: 11px/1.6 var(--mono);
+      color: var(--ink-3);
+    }
+
+    .bbs-stats strong {
+      display: block;
+      font: 500 20px/1.4 var(--serif);
+      color: var(--ink);
+    }
+
+    .bbs-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 250px;
+      gap: 28px;
+      margin-top: 30px;
+    }
+
+    .board-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .board-tabs span {
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .board-tabs span.active {
+      border-color: var(--accent-mid);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .post-list {
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--fill);
+    }
+
+    .post {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) 110px 92px;
+      gap: 14px;
+      align-items: center;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .post:last-child {
+      border-bottom: 0;
+    }
+
+    .post:hover {
+      background: var(--fill-2);
+    }
+
+    .post-tag {
+      display: inline-block;
+      padding: 2px 0;
+      font: 10px var(--mono);
+      letter-spacing: .05em;
+      color: var(--accent);
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+    }
+
+    .post-title {
+      margin: 0;
+      font: 500 16px/1.5 var(--serif);
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .post-title a {
+      color: inherit;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .post-title a:hover {
+      color: var(--accent);
+    }
+
+    .post-meta {
+      margin: 3px 0 0;
+      font: 11px/1.6 var(--mono);
+      color: var(--ink-3);
+    }
+
+    .post-meta .dot {
+      margin: 0 6px;
+      color: var(--line-strong);
+    }
+
+    .post-date,
+    .post-replies {
+      font: 11px/1.6 var(--mono);
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    .post-replies {
+      text-align: right;
+    }
+
+    .post-replies strong {
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+
+    .bbs-side {
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .side-card {
+      padding: 18px;
+    }
+
+    .side-card h2 {
+      margin: 0 0 12px;
+      font: 500 15px/1.4 var(--serif);
+      color: var(--ink);
+    }
+
+    .side-card p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--ink-2);
+    }
+
+    .side-card ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .side-card li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .side-card li span:last-child {
+      font: 11px var(--mono);
+      color: var(--ink-3);
+    }
+
+    .side-card+.side-card {
+      margin-top: 0;
+    }
+
+    @media (max-width: 800px) {
+      .bbs-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bbs-side {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .bbs-head {
+        padding-top: 36px;
+      }
+
+      .post {
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 8px 12px;
+        padding: 14px;
+      }
+
+      .post-date,
+      .post-replies {
+        grid-column: 2;
+        text-align: left;
+      }
+
+      .post-replies {
+        margin-top: -4px;
+      }
+
+      .bbs-side {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">跳到正文内容</a>
+
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="VeryrrDefine 主页">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        VeryrrDefine
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="/">主页</a>
+        <a href="/blog/">博客</a>
+        <a href="/bbs-demo.html" aria-current="page">BBS Demo</a>
+        <a href="/contact.html">Find Me</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="bbs-head">
+        <div>
+          <span class="demo-badge">Demo · 虚构内容</span>
+          <h1>深夜论坛<br><span>BBS Demo</span></h1>
+          <p class="bbs-note">一个用于展示版式的假论坛页面。以下所有帖子、用户、日期与数字均为虚构。</p>
+        </div>
+        <ul class="bbs-stats" aria-label="论坛统计（虚构）">
+          <li><strong>128</strong>会员</li>
+          <li><strong>42</strong>主题</li>
+          <li><strong>1,024</strong>帖子</li>
+          <li><strong>3</strong>在线</li>
+        </ul>
+      </div>
+
+      <div class="bbs-layout">
+        <section aria-labelledby="posts-title">
+          <h2 id="posts-title" class="eyebrow" style="margin: 0 0 12px;">Latest Threads / 最新主题</h2>
+          <div class="board-tabs" aria-label="版块（演示）">
+            <span class="active">全部</span>
+            <span>综合讨论</span>
+            <span>技术交流</span>
+            <span>数学与学术</span>
+            <span>站务</span>
+          </div>
+
+          <div class="post-list">
+
+            <article class="post">
+              <span class="post-tag">综合</span>
+              <div>
+                <h3 class="post-title"><a href="/bbs/1007.html">鎴戝湪闆鹃噷</a></h3>
+                <p class="post-meta">[2001:db8:3940::****]<span class="dot">·</span>#1007</p>
+              </div>
+              <time class="post-date" datetime="2026-12-16">2026-12-16</time>
+              <span class="post-replies"><strong>1</strong> 回复</span>
+            </article>
+            <article class="post">
+              <span class="post-tag">综合</span>
+              <div>
+                <h3 class="post-title">新人报到，请多指教</h3>
+                <p class="post-meta">星尘旅人<span class="dot">·</span>#1006</p>
+              </div>
+              <time class="post-date" datetime="2026-12-14">2026-12-14</time>
+              <span class="post-replies"><strong>12</strong> 回复</span>
+            </article>
+
+            <article class="post">
+              <span class="post-tag">数学</span>
+              <div>
+                <h3 class="post-title">如何用初等语言解释 PTO(Z2) 到底有多大？</h3>
+                <p class="post-meta">[2001:db8:e4f0::****]<span class="dot">·</span>#1005</p>
+              </div>
+              <time class="post-date" datetime="2026-12-12">2026-12-12</time>
+              <span class="post-replies"><strong>2</strong> 回复</span>
+            </article>
+
+            <article class="post">
+              <span class="post-tag">技术</span>
+              <div>
+                <h3 class="post-title">有没有人用过 CET-4 耳机改 FM 发射器？</h3>
+                <p class="post-meta">啊啊挨踢<span class="dot">·</span>#1004</p>
+              </div>
+              <time class="post-date" datetime="2026-12-10">2026-12-10</time>
+              <span class="post-replies"><strong>58</strong> 回复</span>
+            </article>
+
+            <article class="post">
+              <span class="post-tag">求助</span>
+              <div>
+                <h3 class="post-title">晚自习后食堂还开着吗</h3>
+                <p class="post-meta">198.51.100.*<span class="dot">·</span>#1003</p>
+              </div>
+              <time class="post-date" datetime="2026-12-09">2026-12-09</time>
+              <span class="post-replies"><strong>6</strong> 回复</span>
+            </article>
+
+            <article class="post">
+              <span class="post-tag">综合</span>
+              <div>
+                <h3 class="post-title">今天体育课跑了多少圈？</h3>
+                <p class="post-meta">跑道上的风<span class="dot">·</span>#1002</p>
+              </div>
+              <time class="post-date" datetime="2026-12-08">2026-12-08</time>
+              <span class="post-replies"><strong>19</strong> 回复</span>
+            </article>
+
+            <article class="post">
+              <span class="post-tag">站务</span>
+              <div>
+                <h3 class="post-title">版规 2026 修订草案（意见征集）</h3>
+                <p class="post-meta">Admin<span class="dot">·</span>#1001</p>
+              </div>
+              <time class="post-date" datetime="2026-12-01">2026-12-01</time>
+              <span class="post-replies"><strong>33</strong> 回复</span>
+            </article>
+
+          </div>
+        </section>
+
+        <aside class="bbs-side" aria-label="论坛侧栏（虚构）">
+          <section class="frame side-card">
+            <h2>版块</h2>
+            <ul>
+              <li><span>综合讨论</span><span>128</span></li>
+              <li><span>技术交流</span><span>96</span></li>
+              <li><span>数学与学术</span><span>64</span></li>
+              <li><span>站务</span><span>12</span></li>
+            </ul>
+          </section>
+
+          <section class="frame side-card">
+            <h2>站内公告</h2>
+            <p>本页面为纯演示用途，不对应任何真实论坛。帖子标题、用户名和统计数据均为随机虚构。</p>
+          </section>
+
+          <section class="frame side-card">
+            <h2>在线用户</h2>
+            <p>星尘旅人、啊啊挨踢、跑道上的风（以及 2 位访客）</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <p>VeryrrDefine's Homepage<br>BBS Demo · 所有内容均为虚构。</p>
+      <p>© 2026 VeryrrDefine. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="切换到亮色主题" aria-pressed="true">☀</button>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeBtn');
+
+      function paint(t) {
+        root.dataset.theme = t;
+        btn.textContent = t === 'dark' ? '☀' : '☾';
+        btn.setAttribute('aria-label', t === 'dark' ? '切换到亮色主题' : '切换到暗色主题');
+        btn.setAttribute('aria-pressed', String(t === 'dark'));
+      }
+
+      paint(root.dataset.theme);
+      btn.addEventListener('click', function () {
+        var t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        paint(t);
+        try { localStorage.setItem('site-theme', t); } catch (e) { }
+      });
+    })();
+  </script>
+</body>
+
+</html>
