@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generate Videos By Using AI · Blog · VeryrrDefine's Homepage</title>
+  <meta property="og:title" content="Generate Videos By Using AI · Blog · VeryrrDefine's Homepage" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="description" content="2026/12/18 — Generate Videos By Using AI." />
+  <meta property="og:description" content="2026/12/18 — Generate Videos By Using AI." />
+  <link rel="canonical" href="/blog/2026-12-18-generate-videos-by-using-ai.html" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <meta property="og:url" content="/blog/2026-12-18-generate-videos-by-using-ai.html" />
+  <meta property="og:site_name" content="VeryrrDefine's Homepage" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary" />
+  <meta property="twitter:title" content="Generate Videos By Using AI · Blog · VeryrrDefine's Homepage" />
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('site-theme'); } catch (e) { }
+      document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="VeryrrDefine 主页">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        VeryrrDefine
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="/">主页</a>
+        <a href="/blog/">博客</a>
+        <a href="/about.html">关于</a>
+        <a href="/contact.html">Find Me</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="article">
+        <header class="article-head">
+          <p class="eyebrow">Blog · 2026/12/18</p>
+          <h1>Generate Videos By Using AI</h1>
+          <p class="article-meta">
+            <time datetime="2026-12-18">2026 / 12 / 18</time>
+            <span>·</span>
+            <span>Diary</span>
+          </p>
+        </header>
+
+        <div class="article-body">
+          <p>
+            I watched jadespart's 千禧网络怪谈 in Bilibili in a few days, and I am really surprised the video's content and
+            quality. Then I tried to create my own code-based video by using Opencode Agent.
+          </p>
+          <p>I created the BBS page yesterday by using AI. I expressed my ideas, and I used the prompt with this:</p>
+          <pre>I want to create a code-based video about a story,around this BBS. The story. is like this: someone visited this BBS in the
+midnight,and he sees the 乱码 posts and checked in, he replied it and the 楼主 replied him "这帖子我啥时候发的，怎么全是
+乱码，删了" and the story ends. Please give some instructions & advices first before create this video.</pre>
+          <p>And he checked the tools first, and I let AI generated the video.</p>
+          <p>The video is with SFX, 40s long.</p>
+          <p>It let me 瘫坐眩晕, because I think only ChatGPT, Claude can do this things.</p>
+          <p>I let AI generate a cover, and it succeed.</p>
+          <img src="/assets/imgs/cover.png" />
+          <p>I completed all the things in my computer, and all OPEN-SOURCE!(except Windows
+            et mon brain)</p>
+          <p>Open-source things: Linux, VSCode, Opencode, Deepseek v4.1 1214, ffmpeg, openwright, chromium, nodejs, etc.
+          </p>
+          <p>Thanks for your reading! AI is developing so fast and high-quality!</p>
+          <p>
+            9:32 p.m.<br>
+            Me in front of my computer
+          </p>
+
+        </div>
+
+        <footer class="article-foot">
+          <a href="/blog/">← All posts</a>
+        </footer>
+      </article>
+    </main>
+
+    <footer>
+      <p>VeryrrDefine's Homepage<br>大数数学、Googology 与一些程序。</p>
+      <p>© 2026 VeryrrDefine. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="切换到亮色主题" aria-pressed="true">☀</button>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeBtn');
+
+      function paint(t) {
+        root.dataset.theme = t;
+        btn.textContent = t === 'dark' ? '☀' : '☾';
+        btn.setAttribute('aria-label', t === 'dark' ? '切换到亮色主题' : '切换到暗色主题');
+        btn.setAttribute('aria-pressed', String(t === 'dark'));
+      }
+
+      paint(root.dataset.theme);
+      btn.addEventListener('click', function () {
+        var t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        paint(t);
+        try { localStorage.setItem('site-theme', t); } catch (e) { }
+      });
+    })();
+  </script>
+</body>
+
+</html>
