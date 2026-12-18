@@ -185,6 +185,10 @@
       color: var(--ink);
     }
 
+    .replies .thread+.thread {
+      margin-top: 14px;
+    }
+
     .empty-replies {
       padding: 26px;
       text-align: center;
@@ -295,90 +299,45 @@
       <div class="post-view">
         <p class="breadcrumb">
           <a href="/bbs/">深夜论坛</a><span class="sep">/</span>
-          <a href="/bbs/">综合讨论</a><span class="sep">/</span>
-          <span>#1007</span>
+          <a href="/bbs/" id="breadcrumbBoard">综合讨论</a><span class="sep">/</span>
+          <span id="breadcrumbId">#1007</span>
         </p>
 
         <article class="frame thread">
           <header class="thread-head">
             <span class="demo-badge">Demo · 虚构内容</span>
-            <h1>鎴戝湪闆鹃噷</h1>
+            <h1 id="threadTitle">加载中…</h1>
             <p class="thread-meta">
-              <span class="tag">综合</span>
-              <span>#1007</span>
-              <time datetime="2026-12-16">2026-12-16</time>
-              <span>4 回复</span>
+              <span class="tag" id="threadTag">综合</span>
+              <span id="threadId">#1007</span>
+              <time id="threadDate" datetime="2026-12-16">2026-12-16</time>
+              <span id="threadReplyCount">4 回复</span>
             </p>
           </header>
 
           <div class="floor">
             <div class="floor-author">
-              <span class="avatar" aria-hidden="true">::</span>
-              <strong>[2001:db8:3940::****]</strong>
-              <span class="role">楼主 · 新手上路</span>
+              <span class="avatar" id="authorAvatar" aria-hidden="true">::</span>
+              <strong id="authorName">[2001:db8:3940::****]</strong>
+              <span class="role" id="authorRole">楼主 · 新手上路</span>
             </div>
-            <div class="floor-body">
-              <p>
-                鎴戝湪闆鹃噷&#65533;&#65533;&#65533;锟斤拷&#65533;&#65533;&#65533;&#65533;&#65533;&#65533;浣犱滑鍦ㄥ摢閲&#65533;&#65533;&#65533;锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷
-              </p>
-              <p class="sign">—— 本帖由 [2001:db8:3940::****] 于 2026-12-16 23:04 发布 · 本帖仅为演示内容，纯属虚构。</p>
+            <div class="floor-body" id="postBody">
+              <noscript>
+                <p>此页面需要启用 JavaScript 才能从 1007.json 加载帖子内容。</p>
+              </noscript>
+              <p>正在加载帖子…</p>
             </div>
           </div>
 
           <footer class="thread-foot">
-            <span>楼层 1 / 5</span>
+            <span id="floorCount">楼层 1 / 5</span>
             <a href="/bbs/">← 返回版块</a>
           </footer>
         </article>
 
         <section class="replies" aria-labelledby="replies-title">
-          <h2 id="replies-title">回复（1）</h2>
-          <article class="frame thread">
-            <div class="floor">
-              <div class="floor-author">
-                <span class="avatar" aria-hidden="true">啊</span>
-                <strong>啊啊挨踢</strong>
-                <span class="role">会员</span>
-              </div>
-              <div class="floor-body">
-                <p>谁啊，半夜发乱码</p>
-                <p class="sign"><time datetime="2026-12-17T23:08">2026/12/17 23:08</time> · 楼层 2</p>
-              </div>
-            </div>
-            <div class="floor">
-              <div class="floor-author">
-                <span class="avatar" aria-hidden="true">1</span>
-                <strong>198.51.100.*</strong>
-                <span class="role">访客</span>
-              </div>
-              <div class="floor-body">
-                <p>666，发滚木的来了</p>
-                <p class="sign"><time datetime="2026-12-17T23:09">2026/12/17 23:09</time> · 楼层 3</p>
-              </div>
-            </div>
-            <div class="floor">
-              <div class="floor-author">
-                <span class="avatar" aria-hidden="true">1</span>
-                <strong>[2001:db8:4::****]</strong>
-                <span class="role">访客</span>
-              </div>
-              <div class="floor-body">
-                <p>啊建国是谁啊</p>
-                <p class="sign"><time datetime="2026-12-17T23:10">2026/12/17 23:10</time> · 楼层 4</p>
-              </div>
-            </div>
-            <div class="floor">
-              <div class="floor-author">
-                <span class="avatar" aria-hidden="true">1</span>
-                <strong>198.51.100.*</strong>
-                <span class="role">访客</span>
-              </div>
-              <div class="floor-body">
-                <p>还有bot到处玩烂梗😂</p>
-                <p class="sign"><time datetime="2026-12-17T23:09">2026/12/17 23:12</time> · 楼层 5</p>
-              </div>
-            </div>
-          </article>
+          <h2 id="replies-title">回复（4）</h2>
+          <div id="repliesList"></div>
         </section>
 
         <section class="frame reply-box" aria-labelledby="replybox-title">
@@ -417,6 +376,122 @@
         paint(t);
         try { localStorage.setItem('site-theme', t); } catch (e) { }
       });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var dataUrl = '1007.json';
+
+      function make(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function format(iso) {
+        var parts = String(iso || '').split('T');
+        var date = parts[0] || '';
+        var time = (parts[1] || '').slice(0, 5);
+        return {
+          date: date,
+          slash: time ? date.replace(/-/g, '/') + ' ' + time : date.replace(/-/g, '/')
+        };
+      }
+
+      function setText(id, text) {
+        var node = document.getElementById(id);
+        if (node) node.textContent = text;
+      }
+
+      function renderPost(data) {
+        var replies = data.replies || [];
+        var created = format(data.createdAt);
+
+        document.title = data.title + ' · BBS Demo · VeryrrDefine\'s Homepage';
+        setText('threadTitle', data.title);
+        setText('threadTag', data.board && data.board.tag ? data.board.tag : '综合');
+        setText('threadId', '#' + data.id);
+        setText('breadcrumbId', '#' + data.id);
+        setText('threadReplyCount', replies.length + ' 回复');
+        setText('floorCount', '楼层 1 / ' + (replies.length + 1));
+        setText('replies-title', '回复（' + replies.length + '）');
+
+        var dateNode = document.getElementById('threadDate');
+        if (dateNode) {
+          dateNode.dateTime = data.createdAt;
+          dateNode.textContent = created.date;
+        }
+
+        var boardNode = document.getElementById('breadcrumbBoard');
+        if (boardNode && data.board && data.board.name) {
+          boardNode.textContent = data.board.name;
+        }
+
+        setText('authorAvatar', data.author.avatar || '::');
+        setText('authorName', data.author.name);
+        setText('authorRole', data.author.role || '');
+
+        var body = document.getElementById('postBody');
+        body.textContent = '';
+        (data.content || []).forEach(function (text) {
+          body.appendChild(make('p', '', text));
+        });
+        if (data.signature) {
+          body.appendChild(make('p', 'sign', data.signature));
+        }
+
+        var list = document.getElementById('repliesList');
+        list.textContent = '';
+        replies.forEach(function (reply) {
+          var article = make('article', 'frame thread');
+          var floor = make('div', 'floor');
+          var author = make('div', 'floor-author');
+          var avatar = make('span', 'avatar', reply.author.avatar || '?');
+          avatar.setAttribute('aria-hidden', 'true');
+          author.appendChild(avatar);
+          author.appendChild(make('strong', '', reply.author.name));
+          author.appendChild(make('span', 'role', reply.author.role || ''));
+
+          var replyBody = make('div', 'floor-body');
+          (reply.content || []).forEach(function (text) {
+            replyBody.appendChild(make('p', '', text));
+          });
+
+          var sign = make('p', 'sign');
+          var time = document.createElement('time');
+          var repliedAt = format(reply.createdAt);
+          time.dateTime = reply.createdAt;
+          time.textContent = repliedAt.slash;
+          sign.appendChild(time);
+          sign.appendChild(document.createTextNode(' · 楼层 ' + reply.floor));
+          replyBody.appendChild(sign);
+
+          floor.appendChild(author);
+          floor.appendChild(replyBody);
+          article.appendChild(floor);
+          list.appendChild(article);
+        });
+      }
+
+      function showError(error) {
+        console.error(error);
+        setText('threadTitle', '帖子加载失败');
+        var body = document.getElementById('postBody');
+        if (body) {
+          body.textContent = '';
+          body.appendChild(make('p', '', '无法加载 1007.json。请通过 HTTP 服务器访问本站（直接打开 file:// 时浏览器会阻止 fetch）。'));
+        }
+      }
+
+      fetch(dataUrl, { cache: 'no-cache' })
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + response.statusText);
+          return response.json();
+        })
+        .then(renderPost)
+        .catch(showError);
     })();
   </script>
 </body>
