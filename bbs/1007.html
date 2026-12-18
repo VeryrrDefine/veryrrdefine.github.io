@@ -215,9 +215,73 @@
     }
 
     .reply-box .hint {
-      margin-top: 14px;
+      margin: 14px 0 0;
       font: 11px var(--mono);
       color: var(--ink-3);
+    }
+
+    .reply-form {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .reply-form label {
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .reply-form input,
+    .reply-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--paper-2);
+      color: var(--ink);
+      font: 13px/1.7 var(--sans);
+    }
+
+    .reply-form textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .reply-form input:focus,
+    .reply-form textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .reply-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .reply-actions .hint {
+      margin: 0;
+    }
+
+    .reply-submit {
+      padding: 9px 20px;
+      border: 1px solid var(--accent-mid);
+      border-radius: 2px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font: 13px var(--sans);
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+
+    .reply-submit:hover {
+      background: var(--accent-mid);
+      border-color: var(--accent);
+      color: var(--ink);
     }
 
     .back-link {
@@ -342,8 +406,20 @@
 
         <section class="frame reply-box" aria-labelledby="replybox-title">
           <h2 id="replybox-title">发表回复</h2>
-          <p>本页面是论坛演示，回复功能未开放，输入框与按钮仅作版式展示。</p>
-          <p class="hint">[ 演示模式 · 只读 ]</p>
+          <p>本页面是论坛演示，回复功能是纯前端的假功能：内容只保存在当前浏览器（localStorage），不会发送到任何服务器。</p>
+          <form class="reply-form" id="replyForm">
+            <label for="replyName">昵称
+              <input id="replyName" name="name" type="text" maxlength="20" placeholder="访客" autocomplete="off">
+            </label>
+            <label for="replyContent">内容
+              <textarea id="replyContent" name="content" rows="4" maxlength="500" required
+                placeholder="输入一段虚构回复…"></textarea>
+            </label>
+            <div class="reply-actions">
+              <span class="hint" id="replyStatus">[ 演示模式 · 仅本地保存 ]</span>
+              <button class="reply-submit" type="submit">发表回复</button>
+            </div>
+          </form>
         </section>
 
         <a class="back-link" href="/bbs/">← 返回 BBS Demo</a>
@@ -382,6 +458,8 @@
   <script>
     (function () {
       var dataUrl = '1007.json';
+      var threadData = null;
+      var localReplies = [];
 
       function make(tag, className, text) {
         var node = document.createElement(tag);
@@ -405,45 +483,50 @@
         if (node) node.textContent = text;
       }
 
-      function renderPost(data) {
-        var replies = data.replies || [];
-        var created = format(data.createdAt);
+      function pad(n) {
+        return n < 10 ? '0' + n : '' + n;
+      }
 
-        document.title = data.title + ' · BBS Demo · VeryrrDefine\'s Homepage';
-        setText('threadTitle', data.title);
-        setText('threadTag', data.board && data.board.tag ? data.board.tag : '综合');
-        setText('threadId', '#' + data.id);
-        setText('breadcrumbId', '#' + data.id);
+      function nowIso() {
+        var d = new Date();
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+          'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+      }
+
+      function localKey(id) {
+        return 'bbs-demo-local-replies-' + id;
+      }
+
+      function loadLocalReplies(id) {
+        try {
+          var raw = localStorage.getItem(localKey(id));
+          var parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter(function (r) {
+            return r && r.author && r.author.name && Array.isArray(r.content) && r.floor;
+          });
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveLocalReplies(id) {
+        try {
+          localStorage.setItem(localKey(id), JSON.stringify(localReplies));
+        } catch (e) {
+          /* 无法写入 localStorage 时仅保留在当前页面 */
+        }
+      }
+
+      function renderReplies(replies) {
         setText('threadReplyCount', replies.length + ' 回复');
         setText('floorCount', '楼层 1 / ' + (replies.length + 1));
         setText('replies-title', '回复（' + replies.length + '）');
 
-        var dateNode = document.getElementById('threadDate');
-        if (dateNode) {
-          dateNode.dateTime = data.createdAt;
-          dateNode.textContent = created.date;
-        }
-
-        var boardNode = document.getElementById('breadcrumbBoard');
-        if (boardNode && data.board && data.board.name) {
-          boardNode.textContent = data.board.name;
-        }
-
-        setText('authorAvatar', data.author.avatar || '::');
-        setText('authorName', data.author.name);
-        setText('authorRole', data.author.role || '');
-
-        var body = document.getElementById('postBody');
-        body.textContent = '';
-        (data.content || []).forEach(function (text) {
-          body.appendChild(make('p', '', text));
-        });
-        if (data.signature) {
-          body.appendChild(make('p', 'sign', data.signature));
-        }
-
         var list = document.getElementById('repliesList');
+        if (!list) return;
         list.textContent = '';
+
         replies.forEach(function (reply) {
           var article = make('article', 'frame thread');
           var floor = make('div', 'floor');
@@ -475,6 +558,76 @@
         });
       }
 
+      function renderPost(data) {
+        threadData = data;
+        localReplies = loadLocalReplies(data.id);
+        var created = format(data.createdAt);
+
+        document.title = data.title + ' · BBS Demo · VeryrrDefine\'s Homepage';
+        setText('threadTitle', data.title);
+        setText('threadTag', data.board && data.board.tag ? data.board.tag : '综合');
+        setText('threadId', '#' + data.id);
+        setText('breadcrumbId', '#' + data.id);
+
+        var dateNode = document.getElementById('threadDate');
+        if (dateNode) {
+          dateNode.dateTime = data.createdAt;
+          dateNode.textContent = created.date;
+        }
+
+        var boardNode = document.getElementById('breadcrumbBoard');
+        if (boardNode && data.board && data.board.name) {
+          boardNode.textContent = data.board.name;
+        }
+
+        setText('authorAvatar', data.author.avatar || '::');
+        setText('authorName', data.author.name);
+        setText('authorRole', data.author.role || '');
+
+        var body = document.getElementById('postBody');
+        body.textContent = '';
+        (data.content || []).forEach(function (text) {
+          body.appendChild(make('p', '', text));
+        });
+        if (data.signature) {
+          body.appendChild(make('p', 'sign', data.signature));
+        }
+
+        renderReplies((data.replies || []).concat(localReplies));
+      }
+
+      function handleReplySubmit(event) {
+        event.preventDefault();
+        if (!threadData) return;
+
+        var nameInput = document.getElementById('replyName');
+        var contentInput = document.getElementById('replyContent');
+        var name = (nameInput.value || '').trim() || '访客';
+        var content = (contentInput.value || '').trim();
+        if (!content) return;
+
+        var maxFloor = 1;
+        (threadData.replies || []).concat(localReplies).forEach(function (r) {
+          if (r.floor > maxFloor) maxFloor = r.floor;
+        });
+
+        localReplies.push({
+          floor: maxFloor + 1,
+          author: {
+            name: name,
+            avatar: name.charAt(0),
+            role: '访客'
+          },
+          createdAt: nowIso(),
+          content: [content]
+        });
+        saveLocalReplies(threadData.id);
+        renderReplies((threadData.replies || []).concat(localReplies));
+
+        contentInput.value = '';
+        setText('replyStatus', '[ 已发表 · 仅保存在本浏览器 ]');
+      }
+
       function showError(error) {
         console.error(error);
         setText('threadTitle', '帖子加载失败');
@@ -484,6 +637,9 @@
           body.appendChild(make('p', '', '无法加载 1007.json。请通过 HTTP 服务器访问本站（直接打开 file:// 时浏览器会阻止 fetch）。'));
         }
       }
+
+      var replyForm = document.getElementById('replyForm');
+      if (replyForm) replyForm.addEventListener('submit', handleReplySubmit);
 
       fetch(dataUrl, { cache: 'no-cache' })
         .then(function (response) {
