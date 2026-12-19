@@ -1,0 +1,116 @@
+{
+  "id": 1008,
+  "board": {
+    "name": "综合讨论",
+    "tag": "综合"
+  },
+  "title": "高价回收:彩电、电脑、空调、冰箱、热水机、旧电动车",
+  "author": {
+    "name": "192.0.2.*",
+    "avatar": "19",
+    "role": "楼主"
+  },
+  "createdAt": "2026-12-18T00:08:00",
+  "content": [
+    "高价回收，～"
+  ],
+  "signature": "—— 本帖由 192.0.2.* 于 2026-12-18 00:08 发布 · 本帖仅为演示内容，纯属虚构。",
+  "replies": [
+    {
+      "floor": 2,
+      "author": {
+        "name": "3",
+        "avatar": "3",
+        "role": "较真会员"
+      },
+      "createdAt": "2026-12-18T00:09:00",
+      "content": [
+        "我要回收个电冰箱，3个人用，能用吗？"
+      ]
+    },
+    {
+      "floor": 3,
+      "author": {
+        "name": "192.0.2.*",
+        "avatar": "19",
+        "role": "楼主"
+      },
+      "createdAt": "2026-12-18T00:10:00",
+      "content": [
+        "好，先把冰箱运动到江北省五森市XXX，然后发很行卡和～给我。"
+      ]
+    },
+    {
+      "floor": 4,
+      "author": {
+        "name": "3",
+        "avatar": "3",
+        "role": "较真会员"
+      },
+      "createdAt": "2026-12-18T00:11:00",
+      "content": [
+        "好了，运费5元，很行卡号 392076 114514 0702～"
+      ]
+    },
+    {
+      "floor": 5,
+      "author": {
+        "name": "192.0.2.*",
+        "avatar": "19",
+        "role": "楼主"
+      },
+      "createdAt": "2026-12-18T00:12:00",
+      "content": [
+        "打款了"
+      ]
+    },
+    {
+      "floor": 6,
+      "author": {
+        "name": "3",
+        "avatar": "3",
+        "role": "较真会员"
+      },
+      "createdAt": "2026-12-18T00:13:00",
+      "content": [
+        "怎么才打5元啊，合着我这冰箱是棍木，你谁啊，我线下去找你。"
+      ]
+    },
+    {
+      "floor": 7,
+      "author": {
+        "name": "192.0.2.*",
+        "avatar": "19",
+        "role": "楼主"
+      },
+      "createdAt": "2026-12-18T00:14:00",
+      "content": [
+        "我姓高名价"
+      ]
+    },
+    {
+      "floor": 8,
+      "author": {
+        "name": "3",
+        "avatar": "3",
+        "role": "较真会员"
+      },
+      "createdAt": "2026-12-18T00:15:00",
+      "content": [
+        "你骗我你骗我你骗我你骗我你骗我你骗我你骗我你骗我你骗我你骗我你骗我你骗我你骗我你骗我你骗我你骗我你骗我你骗我你骗我你骗我……"
+      ]
+    },
+    {
+      "floor": 9,
+      "author": {
+        "name": "Admin Bot",
+        "avatar": "AB",
+        "role": "管理员"
+      },
+      "createdAt": "2026-12-18T00:15:30",
+      "content": [
+        "User 3 has been banned because of spamming. Expires at 2026/12/21"
+      ]
+    }
+  ]
+}

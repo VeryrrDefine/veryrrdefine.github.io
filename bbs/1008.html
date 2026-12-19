@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>高价回收 · BBS Demo · VeryrrDefine's Homepage</title>
+  <meta name="description" content="BBS Demo 帖子 #1008：高价回收。" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('site-theme'); } catch (e) { }
+      document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+  <style>
+    /* BBS 帖子详情局部样式 */
+    .post-view {
+      max-width: 820px;
+      margin: 0 auto;
+      padding-top: 34px;
+    }
+
+    .breadcrumb {
+      margin: 0 0 22px;
+      font: 11px/1.7 var(--mono);
+      letter-spacing: .04em;
+      color: var(--ink-3);
+    }
+
+    .breadcrumb a {
+      color: var(--ink-2);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--accent);
+    }
+
+    .breadcrumb .sep {
+      margin: 0 8px;
+      color: var(--line-strong);
+    }
+
+    .thread {
+      overflow: hidden;
+    }
+
+    .thread-head {
+      padding: 24px 26px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .thread-head .demo-badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 10px;
+      border: 1px solid var(--accent-mid);
+      border-radius: 2px;
+      background: var(--accent-soft);
+      font: 10px var(--mono);
+      letter-spacing: .1em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .thread-head h1 {
+      margin: 0 0 12px;
+      font: 500 clamp(26px, 4vw, 36px)/1.3 var(--serif);
+      letter-spacing: -.02em;
+    }
+
+    .thread-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin: 0;
+      font: 11px/1.7 var(--mono);
+      color: var(--ink-3);
+    }
+
+    .thread-meta .tag {
+      margin: 0;
+      color: var(--accent);
+    }
+
+    .floor {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .floor-author {
+      padding: 22px;
+      border-right: 1px solid var(--line);
+      background: var(--fill-2);
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--ink-2);
+    }
+
+    .floor-author .avatar {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      background: var(--paper-2);
+      font: 16px var(--mono);
+      color: var(--accent);
+    }
+
+    .floor-author strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .floor-author .role {
+      font: 10px var(--mono);
+      letter-spacing: .06em;
+      color: var(--ink-3);
+    }
+
+    .floor-body {
+      padding: 24px 26px 28px;
+      font-size: 14.5px;
+      line-height: 1.95;
+      color: var(--ink-2);
+      overflow-wrap: anywhere;
+    }
+
+    .floor-body p {
+      margin: 0 0 1.1em;
+    }
+
+    .floor-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .floor-body .sign {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+      font: 11px/1.7 var(--mono);
+      color: var(--ink-3);
+    }
+
+    .thread-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 26px;
+      border-top: 1px solid var(--line);
+      font: 11px/1.7 var(--mono);
+      color: var(--ink-3);
+    }
+
+    .thread-foot a {
+      color: var(--ink-2);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .thread-foot a:hover {
+      color: var(--accent);
+    }
+
+    .replies {
+      margin-top: 26px;
+    }
+
+    .replies h2 {
+      margin: 0 0 14px;
+      font: 500 17px/1.4 var(--serif);
+      color: var(--ink);
+    }
+
+    .replies .thread+.thread {
+      margin-top: 14px;
+    }
+
+    .empty-replies {
+      padding: 26px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .reply-box {
+      margin-top: 26px;
+      padding: 20px 22px;
+    }
+
+    .reply-box h2 {
+      margin: 0 0 8px;
+      font: 500 17px/1.4 var(--serif);
+      color: var(--ink);
+    }
+
+    .reply-box p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.8;
+      color: var(--ink-2);
+    }
+
+    .reply-box .hint {
+      margin: 14px 0 0;
+      font: 11px var(--mono);
+      color: var(--ink-3);
+    }
+
+    .reply-form {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .reply-form label {
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .reply-form input,
+    .reply-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--paper-2);
+      color: var(--ink);
+      font: 13px/1.7 var(--sans);
+    }
+
+    .reply-form textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .reply-form input:focus,
+    .reply-form textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .reply-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .reply-actions .hint {
+      margin: 0;
+    }
+
+    .reply-submit {
+      padding: 9px 20px;
+      border: 1px solid var(--accent-mid);
+      border-radius: 2px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font: 13px var(--sans);
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+
+    .reply-submit:hover {
+      background: var(--accent-mid);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 26px;
+      font-size: 13px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 620px) {
+      .post-view {
+        padding-top: 24px;
+      }
+
+      .thread-head {
+        padding: 20px 18px 16px;
+      }
+
+      .floor {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .floor-author {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 10px;
+        padding: 14px 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .floor-author .avatar {
+        margin-bottom: 0;
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+      }
+
+      .floor-author strong {
+        display: inline;
+      }
+
+      .floor-body {
+        padding: 20px 18px 22px;
+        font-size: 14px;
+      }
+
+      .thread-foot {
+        padding: 12px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">跳到正文内容</a>
+
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="VeryrrDefine 主页">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        VeryrrDefine
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="/">主页</a>
+        <a href="/blog/">博客</a>
+        <a href="/bbs/">BBS Demo</a>
+        <a href="/contact.html">Find Me</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="post-view">
+        <p class="breadcrumb">
+          <a href="/bbs/">深夜论坛</a><span class="sep">/</span>
+          <a href="/bbs/" id="breadcrumbBoard">综合讨论</a><span class="sep">/</span>
+          <span id="breadcrumbId">#1008</span>
+        </p>
+
+        <article class="frame thread">
+          <header class="thread-head">
+            <span class="demo-badge">Demo · 虚构内容</span>
+            <h1 id="threadTitle">加载中…</h1>
+            <p class="thread-meta">
+              <span class="tag" id="threadTag">综合</span>
+              <span id="threadId">#1008</span>
+              <time id="threadDate" datetime="2026-12-18">2026-12-18</time>
+              <span id="threadReplyCount">8 回复</span>
+            </p>
+          </header>
+
+          <div class="floor">
+            <div class="floor-author">
+              <span class="avatar" id="authorAvatar" aria-hidden="true">19</span>
+              <strong id="authorName">192.0.2.*</strong>
+              <span class="role" id="authorRole">楼主</span>
+            </div>
+            <div class="floor-body" id="postBody">
+              <noscript>
+                <p>此页面需要启用 JavaScript 才能从 1008.json 加载帖子内容。</p>
+              </noscript>
+              <p>正在加载帖子…</p>
+            </div>
+          </div>
+
+          <footer class="thread-foot">
+            <span id="floorCount">楼层 1 / 9</span>
+            <a href="/bbs/">← 返回版块</a>
+          </footer>
+        </article>
+
+        <section class="replies" aria-labelledby="replies-title">
+          <h2 id="replies-title">回复（8）</h2>
+          <div id="repliesList"></div>
+        </section>
+
+        <section class="frame reply-box" aria-labelledby="replybox-title">
+          <h2 id="replybox-title">发表回复</h2>
+          <p>本页面是论坛演示，回复功能是纯前端的假功能：内容只保存在当前浏览器（localStorage），不会发送到任何服务器。</p>
+          <form class="reply-form" id="replyForm">
+            <label for="replyName">昵称
+              <input id="replyName" name="name" type="text" maxlength="20" placeholder="访客" autocomplete="off">
+            </label>
+            <label for="replyContent">内容
+              <textarea id="replyContent" name="content" rows="4" maxlength="500" required
+                placeholder="输入一段虚构回复…"></textarea>
+            </label>
+            <div class="reply-actions">
+              <span class="hint" id="replyStatus">[ 演示模式 · 仅本地保存 ]</span>
+              <button class="reply-submit" type="submit">发表回复</button>
+            </div>
+          </form>
+        </section>
+
+        <a class="back-link" href="/bbs/">← 返回 BBS Demo</a>
+      </div>
+    </main>
+
+    <footer>
+      <p>VeryrrDefine's Homepage<br>BBS Demo · 所有内容均为虚构。</p>
+      <p>© 2026 VeryrrDefine. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="切换到亮色主题" aria-pressed="true">☀</button>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeBtn');
+
+      function paint(t) {
+        root.dataset.theme = t;
+        btn.textContent = t === 'dark' ? '☀' : '☾';
+        btn.setAttribute('aria-label', t === 'dark' ? '切换到亮色主题' : '切换到暗色主题');
+        btn.setAttribute('aria-pressed', String(t === 'dark'));
+      }
+
+      paint(root.dataset.theme);
+      btn.addEventListener('click', function () {
+        var t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        paint(t);
+        try { localStorage.setItem('site-theme', t); } catch (e) { }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var dataUrl = '1008.json';
+      var threadData = null;
+      var localReplies = [];
+
+      function make(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function format(iso) {
+        var parts = String(iso || '').split('T');
+        var date = parts[0] || '';
+        var time = (parts[1] || '').slice(0, 5);
+        return {
+          date: date,
+          slash: time ? date.replace(/-/g, '/') + ' ' + time : date.replace(/-/g, '/')
+        };
+      }
+
+      function setText(id, text) {
+        var node = document.getElementById(id);
+        if (node) node.textContent = text;
+      }
+
+      function pad(n) {
+        return n < 10 ? '0' + n : '' + n;
+      }
+
+      function nowIso() {
+        var d = new Date();
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+          'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+      }
+
+      function localKey(id) {
+        return 'bbs-demo-local-replies-' + id;
+      }
+
+      function loadLocalReplies(id) {
+        try {
+          var raw = localStorage.getItem(localKey(id));
+          var parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter(function (r) {
+            return r && r.author && r.author.name && Array.isArray(r.content) && r.floor;
+          });
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveLocalReplies(id) {
+        try {
+          localStorage.setItem(localKey(id), JSON.stringify(localReplies));
+        } catch (e) {
+          /* 无法写入 localStorage 时仅保留在当前页面 */
+        }
+      }
+
+      function renderReplies(replies) {
+        setText('threadReplyCount', replies.length + ' 回复');
+        setText('floorCount', '楼层 1 / ' + (replies.length + 1));
+        setText('replies-title', '回复（' + replies.length + '）');
+
+        var list = document.getElementById('repliesList');
+        if (!list) return;
+        list.textContent = '';
+
+        replies.forEach(function (reply) {
+          var article = make('article', 'frame thread');
+          var floor = make('div', 'floor');
+          var author = make('div', 'floor-author');
+          var avatar = make('span', 'avatar', reply.author.avatar || '?');
+          avatar.setAttribute('aria-hidden', 'true');
+          author.appendChild(avatar);
+          author.appendChild(make('strong', '', reply.author.name));
+          author.appendChild(make('span', 'role', reply.author.role || ''));
+
+          var replyBody = make('div', 'floor-body');
+          (reply.content || []).forEach(function (text) {
+            replyBody.appendChild(make('p', '', text));
+          });
+
+          var sign = make('p', 'sign');
+          var time = document.createElement('time');
+          var repliedAt = format(reply.createdAt);
+          time.dateTime = reply.createdAt;
+          time.textContent = repliedAt.slash;
+          sign.appendChild(time);
+          sign.appendChild(document.createTextNode(' · 楼层 ' + reply.floor));
+          replyBody.appendChild(sign);
+
+          floor.appendChild(author);
+          floor.appendChild(replyBody);
+          article.appendChild(floor);
+          list.appendChild(article);
+        });
+      }
+
+      function renderPost(data) {
+        threadData = data;
+        localReplies = loadLocalReplies(data.id);
+        var created = format(data.createdAt);
+
+        document.title = data.title + ' · BBS Demo · VeryrrDefine\'s Homepage';
+        setText('threadTitle', data.title);
+        setText('threadTag', data.board && data.board.tag ? data.board.tag : '综合');
+        setText('threadId', '#' + data.id);
+        setText('breadcrumbId', '#' + data.id);
+
+        var dateNode = document.getElementById('threadDate');
+        if (dateNode) {
+          dateNode.dateTime = data.createdAt;
+          dateNode.textContent = created.date;
+        }
+
+        var boardNode = document.getElementById('breadcrumbBoard');
+        if (boardNode && data.board && data.board.name) {
+          boardNode.textContent = data.board.name;
+        }
+
+        setText('authorAvatar', data.author.avatar || '::');
+        setText('authorName', data.author.name);
+        setText('authorRole', data.author.role || '');
+
+        var body = document.getElementById('postBody');
+        body.textContent = '';
+        (data.content || []).forEach(function (text) {
+          body.appendChild(make('p', '', text));
+        });
+        if (data.signature) {
+          body.appendChild(make('p', 'sign', data.signature));
+        }
+
+        renderReplies((data.replies || []).concat(localReplies));
+      }
+
+      function handleReplySubmit(event) {
+        event.preventDefault();
+        if (!threadData) return;
+
+        var nameInput = document.getElementById('replyName');
+        var contentInput = document.getElementById('replyContent');
+        var name = (nameInput.value || '').trim() || '访客';
+        var content = (contentInput.value || '').trim();
+        if (!content) return;
+
+        var maxFloor = 1;
+        (threadData.replies || []).concat(localReplies).forEach(function (r) {
+          if (r.floor > maxFloor) maxFloor = r.floor;
+        });
+
+        localReplies.push({
+          floor: maxFloor + 1,
+          author: {
+            name: name,
+            avatar: name.charAt(0),
+            role: '访客'
+          },
+          createdAt: nowIso(),
+          content: [content]
+        });
+        saveLocalReplies(threadData.id);
+        renderReplies((threadData.replies || []).concat(localReplies));
+
+        contentInput.value = '';
+        setText('replyStatus', '[ 已发表 · 仅保存在本浏览器 ]');
+      }
+
+      function showError(error) {
+        console.error(error);
+        setText('threadTitle', '帖子加载失败');
+        var body = document.getElementById('postBody');
+        if (body) {
+          body.textContent = '';
+          body.appendChild(make('p', '', '无法加载 1008.json。请通过 HTTP 服务器访问本站（直接打开 file:// 时浏览器会阻止 fetch）。'));
+        }
+      }
+
+      var replyForm = document.getElementById('replyForm');
+      if (replyForm) replyForm.addEventListener('submit', handleReplySubmit);
+
+      fetch(dataUrl, { cache: 'no-cache' })
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + response.statusText);
+          return response.json();
+        })
+        .then(renderPost)
+        .catch(showError);
+    })();
+  </script>
+</body>
+
+</html>
